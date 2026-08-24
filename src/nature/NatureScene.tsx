@@ -6,6 +6,7 @@ import { Grass } from './components/Grass'
 import { Ground } from './components/Ground'
 import { Lighting } from './components/Lighting'
 import { Tree } from './components/Tree'
+import { DistantTrees } from './components/DistantTrees'
 import { Picnic } from './components/Picnic'
 import { Effects } from './components/Effects'
 import { SkyDome } from './components/SkyDome'
@@ -60,6 +61,7 @@ function SceneContent({ quality, sunRef, onReady }: SceneContentProps) {
       <SkyDome />
       <SunDisc ref={sunRef} />
       <Ground quality={quality} />
+      <DistantTrees quality={quality} />
       <Grass quality={quality} />
       <Tree quality={quality} />
       <Picnic />

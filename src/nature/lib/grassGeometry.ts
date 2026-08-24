@@ -64,6 +64,17 @@ function createBladeGeometry(segments: number): BufferGeometry {
   return geo
 }
 
+/**
+ * Where the field thins out and hands over to the painted ground.
+ *
+ * Grass that simply stops at its last ring draws a hard circle across the landscape —
+ * the one seam in the scene the eye finds every time. Fading the density out over
+ * twenty metres, onto ground that is already the right colour and already has a
+ * vegetal break-up in it, leaves nothing to catch on.
+ */
+const FADE_START = 44
+const FADE_END = 64
+
 const smoothstep = (e0: number, e1: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)))
   return t * t * (3 - 2 * t)
@@ -87,6 +98,7 @@ function densityAt(x: number, z: number, lush: number): number {
   let d = 0.3 + 0.7 * lush
   d *= smoothstep(0.5, 1.9, r)
   d *= 1 - 0.3 * (1 - smoothstep(1.9, 7.0, r))
+  d *= 1 - smoothstep(FADE_START, FADE_END, r)
   return d
 }
 

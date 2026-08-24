@@ -107,7 +107,7 @@ function growBranch(
   // Second-order limbs are included so the middle of the crown fills in — without them
   // the canopy is a hollow shell with the trunk showing straight through it.
   if (depth >= 2) {
-    const first = Math.floor(nodes.length * (depth === 2 ? 0.55 : 0.2))
+    const first = Math.floor(nodes.length * (depth === 2 ? 0.4 : 0.15))
     for (let i = first; i < nodes.length; i++) {
       out.anchors.push({ pos: nodes[i].pos.clone(), dir: dir.clone() })
       if (i + 1 < nodes.length) {
@@ -164,7 +164,7 @@ export function createTreeSkeleton(seed: number): TreeSkeleton {
 
   // A trunk that leans a couple of degrees reads as grown rather than placed.
   const lean = new Vector3(range(rng, -0.08, 0.08), 1, range(rng, -0.08, 0.08)).normalize()
-  growBranch(rng, out, new Vector3(0, -0.45, 0), lean, 0.5, 4.4, 0)
+  growBranch(rng, out, new Vector3(0, -0.5, 0), lean, 0.56, 5.2, 0)
 
   for (const anchor of out.anchors) out.canopyCenter.add(anchor.pos)
   out.canopyCenter.divideScalar(Math.max(1, out.anchors.length))

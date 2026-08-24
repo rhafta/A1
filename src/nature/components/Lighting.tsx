@@ -13,7 +13,7 @@ import type { QualitySettings } from '../lib/quality'
  * shade under the canopy, which is the shadow anyone actually looks at.
  */
 const SHADOW_CENTER = new Vector3(5, 4, 11)
-const SHADOW_EXTENT = 22
+const SHADOW_EXTENT = 26
 
 export function Lighting({ quality }: { quality: QualitySettings }) {
   const sun = useRef<DirectionalLight>(null)

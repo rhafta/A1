@@ -26,6 +26,8 @@ export interface QualitySettings {
   rings: GrassRing[]
   /** Leaf cluster cards on the tree. */
   leafCount: number
+  /** Billboard trees making up the horizon's tree line. */
+  distantTreeCount: number
   /** Radial/vertical resolution of the branch tubes. */
   branchRadialSegments: number
   shadows: boolean
@@ -46,9 +48,10 @@ const TIERS: Record<TierName, QualitySettings> = {
     rings: [
       { inner: 0.0, outer: 9.0, count: 26000, segments: 3, widthScale: 1.0 },
       { inner: 9.0, outer: 22.0, count: 20000, segments: 2, widthScale: 1.5 },
-      { inner: 22.0, outer: 44.0, count: 14000, segments: 1, widthScale: 2.6 },
+      { inner: 22.0, outer: 64.0, count: 26000, segments: 1, widthScale: 3.0 },
     ],
-    leafCount: 6500,
+    leafCount: 9500,
+    distantTreeCount: 260,
     branchRadialSegments: 5,
     shadows: true,
     shadowMapSize: 1024,
@@ -63,9 +66,10 @@ const TIERS: Record<TierName, QualitySettings> = {
     rings: [
       { inner: 0.0, outer: 10.0, count: 62000, segments: 4, widthScale: 1.0 },
       { inner: 10.0, outer: 24.0, count: 44000, segments: 3, widthScale: 1.4 },
-      { inner: 24.0, outer: 46.0, count: 26000, segments: 2, widthScale: 2.4 },
+      { inner: 24.0, outer: 64.0, count: 48000, segments: 2, widthScale: 2.8 },
     ],
-    leafCount: 15000,
+    leafCount: 24000,
+    distantTreeCount: 560,
     branchRadialSegments: 6,
     shadows: true,
     shadowMapSize: 2048,
@@ -80,9 +84,10 @@ const TIERS: Record<TierName, QualitySettings> = {
     rings: [
       { inner: 0.0, outer: 11.0, count: 128000, segments: 5, widthScale: 1.0 },
       { inner: 11.0, outer: 26.0, count: 82000, segments: 4, widthScale: 1.35 },
-      { inner: 26.0, outer: 48.0, count: 44000, segments: 2, widthScale: 2.2 },
+      { inner: 26.0, outer: 64.0, count: 76000, segments: 2, widthScale: 2.6 },
     ],
-    leafCount: 27000,
+    leafCount: 40000,
+    distantTreeCount: 900,
     branchRadialSegments: 8,
     shadows: true,
     shadowMapSize: 2048,

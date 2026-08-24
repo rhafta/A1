@@ -49,6 +49,10 @@ export const COLORS = {
   turfLight: new Color('#55702f'),
   /** What a grass field reads as from far enough away that blades stop resolving. */
   field: new Color('#4e6a33'),
+  /** The tree line on the horizon. Darker and bluer than the foreground: distance
+   *  drains saturation long before it drains contrast. */
+  distantTree: new Color('#5d8a42'),
+  distantTreeLit: new Color('#93bd63'),
   cloudBright: new Color('#ffffff'),
   cloudDark: new Color('#9fb2c6'),
 } as const
@@ -64,5 +68,5 @@ export const WIND = {
 
 export const FOG = {
   color: COLORS.fog,
-  density: 0.0055,
+  density: 0.004,
 }

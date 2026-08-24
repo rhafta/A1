@@ -139,8 +139,18 @@ export function createGroundMaterial(): MeshStandardMaterial {
 
         // Past the last blade the ground has to stand in for the grass itself, so it
         // drifts toward what a field looks like once blades stop resolving.
-        float distant = smoothstep(30.0, 75.0, length(vGroundXZ));
-        diffuseColor.rgb = mix(mix(turf, soil, bare), uFieldColor, distant);
+        // Out where blades stop resolving the ground stands in for the grass, but a
+        // single flat colour there reads as painted card. Broad drifts of lighter and
+        // darker pasture keep it alive all the way to the ridgeline.
+        float meadow = fbm(vGroundXZ * 0.011 + vec2(4.2, -7.1));
+        vec3 field = uFieldColor * (0.8 + 0.45 * meadow);
+        // Metre-scale break-up so the pasture keeps a vegetal texture where individual
+        // blades no longer resolve — without it the field goes glassy smooth exactly
+        // where the grass stops, and the seam between the two is what the eye catches.
+        field *= 0.88 + 0.24 * fbm(vGroundXZ * 0.85);
+
+        float distant = smoothstep(48.0, 125.0, length(vGroundXZ));
+        diffuseColor.rgb = mix(mix(turf, soil, bare), field, distant);
       `,
       )
   }

@@ -168,7 +168,7 @@ export function createLeafInstances(skeleton: TreeSkeleton, count: number, seed:
     euler.set(range(rng, -1.5, 1.5), rng() * Math.PI * 2, range(rng, -0.6, 0.6))
     quaternion.setFromEuler(euler)
 
-    const size = range(rng, 0.22, 0.38)
+    const size = range(rng, 0.2, 0.35)
     scale.set(size, size, size)
 
     matrix.compose(position, quaternion, scale)
