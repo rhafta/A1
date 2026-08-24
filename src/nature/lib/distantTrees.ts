@@ -30,7 +30,7 @@ import { sharedUniforms } from './uniforms'
  */
 
 const INNER_RADIUS = 72
-const OUTER_RADIUS = 195
+const OUTER_RADIUS = 380
 /** Tiles per side in the silhouette atlas. Four variants is enough to break repetition. */
 const ATLAS = 2
 

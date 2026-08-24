@@ -18,9 +18,9 @@ import { sharedUniforms } from './lib/uniforms'
 import { detectTier, getTier, prefersReducedMotion, type TierName } from './lib/quality'
 
 /** Standing in the grass, a little way out from the trunk. The camera never leaves this spot. */
-const EYE = new Vector3(9.5, 1.7, 11)
+const EYE = new Vector3(12, 1.7, 14)
 /** Aimed partway up the trunk: enough of the tree to read its size, not all of it. */
-const FIRST_LOOK = new Vector3(0, 3.7, 0)
+const FIRST_LOOK = new Vector3(0, 4.2, 0)
 
 /**
  * Per-frame scene bookkeeping.
@@ -30,6 +30,9 @@ const FIRST_LOOK = new Vector3(0, 3.7, 0)
  * shadow that updates at half rate is indistinguishable — while a second full pass
  * over 27,000 alpha-tested leaf cards is one of the most expensive things here.
  */
+/** Frames after a (re)mount during which shadows must refresh unconditionally. */
+const SHADOW_WARMUP_FRAMES = 6
+
 function SceneTicker() {
   const gl = useThree((state) => state.gl)
   const frame = useRef(0)
@@ -40,7 +43,11 @@ function SceneTicker() {
     sharedUniforms.uTime.value += Math.min(delta, 0.05)
 
     frame.current += 1
-    gl.shadowMap.needsUpdate = frame.current % 2 === 1
+    // Skipping a frame is only safe once three has actually allocated the shadow map.
+    // Before that, every material that samples it is drawing against an unallocated
+    // texture, so the opening frames always refresh. This component is keyed on the
+    // quality tier, so switching tiers — which rebuilds the light — warms up again.
+    gl.shadowMap.needsUpdate = frame.current <= SHADOW_WARMUP_FRAMES || frame.current % 2 === 1
   })
 
   return null
@@ -135,7 +142,7 @@ export function NatureScene() {
           gl.shadowMap.autoUpdate = false
         }}
       >
-        <SceneTicker />
+        <SceneTicker key={tier} />
         <PerformanceMonitor onChange={handlePerformance} onDecline={handleDecline} />
 
         {!building && <SceneContent key={tier} quality={quality} sunRef={sunRef} onReady={handleReady} />}

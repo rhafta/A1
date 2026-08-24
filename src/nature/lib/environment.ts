@@ -53,6 +53,10 @@ export const COLORS = {
    *  drains saturation long before it drains contrast. */
   distantTree: new Color('#5d8a42'),
   distantTreeLit: new Color('#93bd63'),
+  /** Mountain ridges, near to far. Distance turns rock blue long before it hides it. */
+  ridgeNear: new Color('#67839a'),
+  ridgeMid: new Color('#8aa2b7'),
+  ridgeFar: new Color('#a7bccd'),
   cloudBright: new Color('#ffffff'),
   cloudDark: new Color('#9fb2c6'),
 } as const

@@ -9,12 +9,12 @@ import { terrainHeight } from './terrain'
  * straight through it. One rectangle, two consumers.
  */
 export const BLANKET = {
-  centerX: 2.6,
-  centerZ: 3.4,
+  centerX: 6.0,
+  centerZ: 7.9,
   /** Rotation about Y, radians. */
-  rotation: -0.5,
-  halfWidth: 1.3,
-  halfDepth: 1.05,
+  rotation: -0.62,
+  halfWidth: 1.5,
+  halfDepth: 1.2,
 }
 
 export const blanketY = () => terrainHeight(BLANKET.centerX, BLANKET.centerZ) + 0.015

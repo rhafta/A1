@@ -34,6 +34,9 @@ const SKY_FRAGMENT = /* glsl */ `
   uniform vec3 uSunDir;
   uniform vec3 uSunColor;
   uniform vec3 uCloudBright;
+  uniform vec3 uRidgeNear;
+  uniform vec3 uRidgeMid;
+  uniform vec3 uRidgeFar;
   uniform vec3 uCloudDark;
   uniform vec2 uWindDir;
   uniform float uTime;
@@ -54,6 +57,43 @@ const SKY_FRAGMENT = /* glsl */ `
       amp *= 0.5;
     }
     return sum / 0.9375;
+  }
+
+  /**
+   * Ridged noise: folding the field at its midpoint turns rounded hills into the
+   * sharp crests and long shoulders a mountain skyline actually has.
+   */
+  float ridgeProfile(float x) {
+    float sum = 0.0;
+    float amp = 0.5;
+    float freq = 1.0;
+    for (int i = 0; i < 5; i++) {
+      float n = valueNoise(vec2(x * freq, 3.7));
+      sum += amp * (1.0 - abs(n * 2.0 - 1.0));
+      freq *= 2.03;
+      amp *= 0.5;
+    }
+    return sum / 0.96875;
+  }
+
+  /**
+   * Lays one ridge band over the sky.
+   *
+   * The haze parameter is the whole trick. Nothing says "far away" like losing
+   * contrast to the air in front of it, so each band further back sits closer to the
+   * horizon's own colour, and every band fades toward it again at its feet, where the
+   * air between viewer and rock is deepest.
+   */
+  vec3 layRidge(vec3 sky, float rdY, float azimuth, float scale, float phase,
+                float height, float baseline, vec3 tint, float haze) {
+    float crest = baseline + height * ridgeProfile(azimuth * scale + phase);
+    // A narrow ramp rather than a hard test, or the skyline crawls with aliasing.
+    float cover = smoothstep(crest + 0.003, crest - 0.003, rdY);
+    if (cover <= 0.0) return sky;
+
+    float below = clamp((crest - rdY) * 7.0, 0.0, 0.7);
+    vec3 rock = mix(mix(tint, uHorizon, haze), uHorizon, below);
+    return mix(sky, rock, cover);
   }
 
   void main() {
@@ -103,6 +143,14 @@ const SKY_FRAGMENT = /* glsl */ `
       }
     }
 
+    // Ridges last, and back to front: they stand in front of the cloud deck, and each
+    // band has to be able to cut into the one behind it. Their feet sit just below the
+    // horizon so the ground always buries them rather than leaving them afloat.
+    float azimuth = atan(rd.z, rd.x);
+    sky = layRidge(sky, rd.y, azimuth, 3.4, 11.0, 0.09, -0.012, uRidgeFar, 0.55);
+    sky = layRidge(sky, rd.y, azimuth, 2.2, 4.0, 0.13, -0.014, uRidgeMid, 0.36);
+    sky = layRidge(sky, rd.y, azimuth, 1.4, 0.5, 0.19, -0.016, uRidgeNear, 0.2);
+
     gl_FragColor = vec4(sky, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -127,6 +175,9 @@ export function createSkyMaterial(): ShaderMaterial {
       uSunColor: { value: COLORS.sun.clone() },
       uCloudBright: { value: COLORS.cloudBright.clone() },
       uCloudDark: { value: COLORS.cloudDark.clone() },
+      uRidgeNear: { value: COLORS.ridgeNear.clone() },
+      uRidgeMid: { value: COLORS.ridgeMid.clone() },
+      uRidgeFar: { value: COLORS.ridgeFar.clone() },
       // Higher means less sky covered — scattered fair-weather cumulus, not overcast.
       uCoverage: { value: 0.6 },
     },
