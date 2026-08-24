@@ -1,0 +1,231 @@
+/* Warm, low-contrast chrome. Anything on top of the scene should feel like it is
+   sitting in the same afternoon light, not floating over it. */
+:root {
+  --cream: #f7f2e7;
+  --bark: #3d3225;
+  --moss: #466030;
+  --ink: rgba(28, 34, 22, 0.86);
+  --shadow: 0 1px 14px rgba(30, 40, 25, 0.35);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--bark);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI',
+    'Noto Sans KR', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* ---------- home ---------- */
+
+.home {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 2rem;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #fffdf7 0%, var(--cream) 55%, #ece5d4 100%);
+}
+
+.home__inner {
+  max-width: 34rem;
+  text-align: center;
+}
+
+.home__eyebrow {
+  margin: 0 0 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: rgba(61, 50, 37, 0.45);
+}
+
+.home__title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.home__body {
+  margin: 0 0 2.5rem;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: rgba(61, 50, 37, 0.7);
+}
+
+.home__cta {
+  display: inline-block;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  background: var(--moss);
+  color: #f7f9f2;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.home__cta:hover {
+  background: #385123;
+  transform: translateY(-2px);
+}
+
+/* ---------- scene ---------- */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  background: #cfe3f2; /* shows for the frame before the sky renders */
+}
+
+.scene canvas {
+  display: block;
+  touch-action: none;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  transition: opacity 0.9s var(--ease), visibility 0.9s;
+}
+
+.curtain--lifted {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.curtain__text {
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: rgba(61, 50, 37, 0.55);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.chrome {
+  position: absolute;
+  inset: 0;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease) 0.35s;
+}
+
+.chrome--in {
+  opacity: 1;
+}
+
+.chrome > * {
+  pointer-events: auto;
+}
+
+.chrome__back {
+  position: absolute;
+  top: clamp(1.25rem, 3.5vw, 2.5rem);
+  left: clamp(1.25rem, 3.5vw, 2.5rem);
+  color: #fbfdf7;
+  font-size: 0.85rem;
+  text-decoration: none;
+  text-shadow: var(--shadow);
+  opacity: 0.85;
+  transition: opacity 0.2s var(--ease);
+}
+
+.chrome__back:hover {
+  opacity: 1;
+}
+
+.chrome__caption {
+  position: absolute;
+  bottom: clamp(1.25rem, 3.5vw, 2.5rem);
+  left: clamp(1.25rem, 3.5vw, 2.5rem);
+  max-width: min(24rem, 70vw);
+  color: #fbfdf7;
+  text-shadow: var(--shadow);
+}
+
+.chrome__caption h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.chrome__caption p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  opacity: 0.82;
+}
+
+.chrome__quality {
+  position: absolute;
+  right: clamp(1.25rem, 3.5vw, 2.5rem);
+  bottom: clamp(1.25rem, 3.5vw, 2.5rem);
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(30, 42, 26, 0.32);
+  backdrop-filter: blur(10px);
+}
+
+.chrome__tier {
+  padding: 0.42rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(251, 253, 247, 0.72);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.chrome__tier:hover {
+  color: #fbfdf7;
+}
+
+.chrome__tier--on {
+  background: rgba(251, 253, 247, 0.92);
+  color: #2c3a22;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
